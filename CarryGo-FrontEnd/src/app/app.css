@@ -1,0 +1,157 @@
+/* Root app styles */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, svg { max-width: 100%; height: auto; }
+
+input, select, textarea, button { font-family: inherit; }
+
+/* Container for auth pages */
+.auth-container {
+  max-width: 420px;
+  margin: 60px auto;
+  padding: 30px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Logo section */
+.logo h1 {
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff6600; /* CarryGo orange */
+}
+
+.logo img {
+  max-width: 80px;
+  margin-bottom: 10px;
+}
+
+.tagline {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Tabs for User/Commuter */
+.tabs {
+  display: flex;
+  margin: 20px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: #f9f9f9;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.tabs button.active {
+  background: #0078d7; /* CarryGo blue */
+  color: #fff;
+}
+
+/* Form inputs */
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+  color: #444;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: #0078d7;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #005fa3;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+/* Error messages */
+.error {
+  font-size: 12px;
+  color: red;
+}
+
+/* Links */
+.forgot-link {
+  display: block;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #0078d7;
+  text-decoration: underline;
+}
+
+.switch-link {
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.register-link {
+  color: #0078d7; /* CarryGo blue */
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.register-link:hover {
+  color: #005fa3; /* darker blue on hover */
+}
+
+/* Footer */
+footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #999;
+}
+
+/* ════════ RESPONSIVE ════════ */
+@media (max-width: 480px) {
+  .auth-container {
+    margin: 16px;
+    padding: 20px 16px;
+    border-radius: 10px;
+  }
+}

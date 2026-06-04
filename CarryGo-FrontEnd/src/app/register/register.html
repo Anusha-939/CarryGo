@@ -1,0 +1,124 @@
+<div class="auth-container">
+  <!-- Logo -->
+  <div class="logo">
+    <img src="./assets/images/carrygo-logo.png" alt="CarryGo Logo" />
+
+    <p class="tagline">Your commute, simplified</p>
+  </div>
+
+  <!-- Heading -->
+  <h2>Create your Account</h2>
+  <p class="welcome">Fill in the details below to get started</p>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button [class.active]="user.role === 'user'" (click)="user.role='user'">Register as User</button>
+    <button [class.active]="user.role === 'commuter'" (click)="user.role='commuter'">Register as Commuter</button>
+  </div>
+
+  <!-- Form -->
+  <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+    <!-- Full Name -->
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input id="name" [(ngModel)]="user.name" name="name"
+             placeholder="Full Name"
+             required maxlength="20" #name="ngModel"/>
+      <div class="error" *ngIf="name.errors?.['maxlength'] && name.touched">
+        Name must be less than 20 characters
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input id="email" [(ngModel)]="user.email" name="email"
+             placeholder="Email Address"
+             required pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" #email="ngModel"/>
+      <div class="error" *ngIf="email.errors?.['pattern'] && email.touched">
+        Must be a valid Gmail (e.g. user@gmail.com)
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="form-group phone-group">
+      <label for="phone">Phone Number</label>
+      <select [(ngModel)]="user.countryCode" name="countryCode" required>
+        <option value="+91">India (+91)</option>
+        <option value="+1">USA (+1)</option>
+        <option value="+44">UK (+44)</option>
+      </select>
+      <input id="phone" [(ngModel)]="user.phone" name="phone"
+             placeholder="Phone Number"
+             required [pattern]="phonePattern" #phone="ngModel"/>
+      <div class="error" *ngIf="phone.errors?.['pattern'] && phone.touched">
+        {{ phoneError }}
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="password-wrapper">
+        <input id="password" [(ngModel)]="user.password" name="password"
+               [type]="showPassword ? 'text' : 'password'" placeholder="Password"
+               required
+               pattern="^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*()\-_+=\[\]{};:',.<>/?]).{8,}$"
+               #password="ngModel"/>
+        <button type="button" class="pwd-toggle" (click)="showPassword = !showPassword" tabindex="-1">
+          <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+      <div class="error" *ngIf="password.errors?.['pattern'] && password.touched">
+        Min 8 chars with at least 1 uppercase, 1 number &amp; 1 special character
+      </div>
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="password-wrapper">
+        <input id="confirmPassword" [(ngModel)]="user.confirmPassword" name="confirmPassword"
+               [type]="showConfirmPassword ? 'text' : 'password'" placeholder="Confirm Password"
+               required #confirmPassword="ngModel"/>
+        <button type="button" class="pwd-toggle" (click)="showConfirmPassword = !showConfirmPassword" tabindex="-1">
+          <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+          </svg>
+        </button>
+      </div>
+      <div class="error" *ngIf="confirmPassword.invalid && confirmPassword.touched">
+        Confirm password is required
+      </div>
+    </div>
+
+    <!-- Commuter info banner -->
+    <div class="commuter-info" *ngIf="isCommuter">
+      <span>Vehicle and licence details can be completed in the <strong>KYC section</strong> after registration.</span>
+    </div>
+
+    <!-- Submit + Reset -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary" (click)="resetForm()">Reset</button>
+      <button type="submit" class="btn-primary" [disabled]="registerForm.invalid">Create Account</button>
+    </div>
+  </form>
+
+  <!-- Switch link -->
+  <p class="switch-link">
+    Already have an account? <a routerLink="/login" class="register-link">Login here</a>
+  </p>
+
+  <!-- Footer -->
+  <footer>
+    © 2026 CarryGo. All rights reserved.
+  </footer>
+</div>
